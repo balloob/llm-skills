@@ -267,6 +267,33 @@ For Node.js-based projects, refer to the Node.js API reference:
 2. **Connection Testing**: Validate connections before proceeding with implementation
 3. **Real-time Updates**: For monitoring scenarios, use WebSocket APIs instead of polling REST endpoints
 
+## Testing with empty-hass
+
+If users want to test their code without connecting to a real Home Assistant instance, they can use **empty-hass**, a CLI tool that starts an empty Home Assistant instance with pre-configured authentication.
+
+### Quick Start
+
+Run empty-hass using uvx (requires Python with uv installed):
+
+```bash
+uvx --from git+https://github.com/balloob/empty-hass empty-hass
+```
+
+This will start a Home Assistant instance on `http://localhost:8123` with:
+- A pre-onboarded configuration (skips the setup wizard)
+- A temporary configuration directory (cleaned up on exit)
+
+Run with `--help` to see available options and login credentials:
+
+```bash
+uvx --from git+https://github.com/balloob/empty-hass empty-hass --help
+```
+
+This is useful for:
+- Testing API integration code before connecting to a production instance
+- Development and debugging without affecting real devices
+- CI/CD pipelines that need a Home Assistant instance for testing
+
 ## Common Integration Patterns
 
 ### Data Dashboard
