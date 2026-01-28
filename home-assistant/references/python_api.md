@@ -642,6 +642,16 @@ pip install websocket-client httpx
 python script.py
 ```
 
+## Writing tests
+
+If the user wants to write tests for the script, you can leverage the empty-hass tool to create a mock Home Assistant environment to test against.
+
+To learn more, run:
+
+```
+uvx --from git+https://github.com/balloob/empty-hass empty-hass --help
+```
+
 ## Official Documentation
 
 For complete API documentation, see:
